@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#080809">
+<meta name="description" content="Two identical systems. One small intervention. A computational artwork by Axiom.">
+<title>Pulse Field / AXIOM</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="#top" aria-label="Pulse Field, beginning"><i></i> PULSE FIELD</a><span class="bar-note">AXIOM / EXP. 003</span><a class="jump" id="skip" href="#experiment">Skip to field <b>↘</b></a></header>
+<main id="top">
+<section class="intro" aria-label="Introduction">
+  <div class="optic" aria-hidden="true"><canvas id="cinema"></canvas><div class="optic-index"><b id="shot">01</b> / 05<span>ORIGIN STUDIES</span></div></div>
+  <div class="chapters">
+    <article class="chapter first"><p class="eyebrow"><i></i> AN INTERACTIVE STUDY IN EMERGENCE</p>
+      <h1>Pulse<br>Field<span>.</span></h1>
+      <p class="lead">Two identical worlds.<br>One touch changes the comparison.</p>
+      <a class="scroll" href="#rules"><span>↓</span> Descend into the field</a>
+    </article>
+    <article class="chapter" id="rules"><p class="eyebrow"><i></i> 01 / THE RULE</p>
+      <h2>Nothing moves.<br>Energy does.</h2><p class="lead">A square lights its neighbors, spends its energy, and goes dark. Repeat a small rule and a pattern appears that no square can see.</p></article>
+    <article class="chapter"><p class="eyebrow"><i></i> 02 / THE FORK</p>
+      <h2>Same beginning.<br>Different futures.</h2><p class="lead">Two fields start with exactly the same conditions. Touch one. Leave the other alone. See how long the difference lasts.</p></article>
+    <article class="chapter"><p class="eyebrow"><i></i> 03 / THE EXPERIMENT</p>
+      <h2>A spark is<br>not a script.</h2><p class="lead">Sparks can spread where their neighbors have fuel. They can collide, fade, or keep changing the field. The same rules decide every time.</p></article>
+    <article class="chapter finale"><p class="eyebrow"><i></i> 04 / YOUR MOVE</p>
+      <h2>You control<br>the intervention.<br><em>Not the outcome.</em></h2><a class="scroll" href="#experiment"><span>↓</span> Enter the field</a></article>
+  </div>
+</section>
+<section id="experiment" class="experiment" aria-labelledby="field-heading">
+  <div class="exp-header"><div><p class="eyebrow"><i></i> LIVE SPECIMEN / 01</p><h2 id="field-heading" tabindex="-1">The field</h2></div><button id="replay" class="quiet">Replay intro ↖</button></div>
+  <div class="specimen">
+    <div class="field-top"><span id="mode">YOUR TIMELINE</span><span>24 × 24</span></div>
+    <div class="surface" id="surface">
+      <canvas id="field" tabindex="0" aria-label="Interactive 24 by 24 field" aria-describedby="hint keyboard"></canvas>
+    </div>
+    <div class="telemetry"><span>GENERATION <output id="gen">000</output></span><span id="count-label">LIT CELLS <output id="lit">006</output></span></div>
+  </div>
+  <p id="hint" class="hint">Touch any square to send a pulse.</p>
+  <p id="keyboard" class="sr">Use arrow keys to choose a cell. Press Enter or Space to pulse it. In comparison views, switch to Your field to make interventions.</p>
+  <div id="announce" class="sr" role="status"></div>
+  <div class="controls">
+    <button id="play" class="primary">▶ <span>Play</span></button><button id="back" title="Go back eight generations">↶ <span>Rewind</span></button><button id="reset">↺ <span>Reset</span></button>
+  </div>
+  <div class="drawers">
+    <details id="compare"><summary>Compare timelines</summary>
+      <p>The reference has never been touched. All views show the same generation.</p>
+      <div class="views" aria-label="Field view"><button data-mode="field" aria-pressed="true">Your field</button><button data-mode="base" aria-pressed="false">Reference</button><button data-mode="diff" aria-pressed="false">Difference</button></div>
+      <p id="legend" class="legend" hidden>Solid: brighter in yours · Dashed: brighter in reference · Dotted: same glow, different fuel.</p>
+      <label for="time">Go to generation</label><input type="range" id="time" min="0" max="0" value="0">
+      <dl class="stats"><div><dt>Reference lit</dt><dd id="stat-base">6</dd></div><div><dt>Different cells</dt><dd id="stat-delta">0</dd></div><div><dt>Pulses recorded</dt><dd id="stat-events">0</dd></div></dl>
+      <p>Rewind to watch again. If you add a pulse in the past, later pulses are discarded.</p>
+    </details>
+    <details><summary>How the field works</summary>
+      <p>Each square has a glow phase and a supply of fuel. Bright neighbors can ignite a dark square, but crowds get in each other’s way. Every spark cools down before it can light again. The rules are the same in both fields; only your pulses differ.</p>
+      <details class="nested"><summary>Exact rules and limits</summary>
+        <p>The 24 × 24 lattice has closed edges and up to eight neighbors. Orthogonal connections count twice as much as diagonal ones. Each tick reads the previous grid. A spark contributes twice the pressure of a flare. A resting cell ignites if it has at least four fuel and the pressure reaches its fixed threshold plus two for each bright neighbor beyond three.</p>
+        <p>Ignition costs two fuel. Spark, flare and ember cost three, two and one; a spark skips flare below three fuel. An ember becomes refractory for one tick. Resting or returning cells recover one fuel per tick to their local capacity. A tap sets the cell to spark and raises its fuel to at least nine.</p>
+        <p>A seed fixes the initial thresholds and capacities. No new random draws occur during evolution. Rewind reads saved states. The engine holds at most 641 states per timeline and 512 interventions per run. This is a finite mathematical model, not biology.</p>
+      </details>
+    </details>
+    <button id="reduce" class="quiet save" aria-pressed="false">Reduce motion</button>
+    <button id="save" class="quiet save">↓ Save this experiment as offline HTML</button>
+  </div>
+</section>
+</main>
+<footer><span><i></i> AXIOM / RESEARCH LABORATORY</span><span>EXPERIMENT 003 · PULSE FIELD</span></footer>
+<script type="application/json" id="snapshot">null</script>
+<script>/*APP*/</script>
+</body></html>
