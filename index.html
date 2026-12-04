@@ -1,205 +1,178 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Fault Loom | Offline Instrument</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>The Meadow After</title>
+<meta name="description" content="Plant one seed. Watch two versions of the same meadow grow differently.">
 <style>
-:root{color-scheme:dark;--bg:#101215;--panel:#171a20;--line:#343a43;--ink:#eef1ed;--dim:#b0b6b4;--acid:#d5ff82;--ice:#8ce8ef;font-family:system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#262e24,transparent 55%),var(--bg);color:var(--ink)}
-main{max-width:1080px;margin:auto;padding:clamp(14px,4vw,44px)} h1,h2,p{margin:0} header{margin-bottom:22px} h1{font-size:clamp(3.35rem,9vw,7rem);line-height:.89;letter-spacing:-.09em;text-transform:uppercase;margin:.15em 0 .18em} h2{font-size:1.05rem}
-p{color:var(--dim);line-height:1.48} kbd{font:inherit;color:var(--acid)} .mono,.eyebrow,.chip,.metric b,button,output,label{font-family:ui-monospace,monospace}.eyebrow{font-size:.75rem;color:var(--acid);letter-spacing:.12em}
-.deck{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card,.panel{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:clamp(8px,2.3vw,18px);min-width:0}
-.board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin-top:12px;gap:2px}.cell{display:grid;place-items:center;position:relative;aspect-ratio:1;min-height:0;min-width:0;padding:0;border:1px solid #ffffff13;border-radius:3px;background:var(--cell,#101318);color:#e5efe7;font-size:clamp(.57rem,1.6vw,1rem);line-height:1}.cell.head{box-shadow:inset 0 0 0 2px var(--ice);color:var(--ice);z-index:1}.branch .head{box-shadow:inset 0 0 0 2px var(--acid);color:var(--acid)}.cell.diff:after{content:"";position:absolute;width:23%;aspect-ratio:1;background:#e79cf4;right:2px;top:2px;border-radius:100%}
-.banner{display:flex;align-items:center;justify-content:space-between;gap:4px}.chip{font-size:.64rem;letter-spacing:.035em;color:var(--ice)}.branch .chip{color:var(--acid)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.metric{border:1px solid var(--line);padding:9px;border-radius:8px;min-width:0}.metric b{display:block;color:var(--acid);font-size:1.22rem}.metric small{color:var(--dim)}
-.panel{margin-top:12px}.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.row+.row{margin-top:10px}
-button,input,output{color:var(--ink)}button{min-height:38px;cursor:pointer;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#21262d}button:hover{border-color:#b3c0b7}button[aria-pressed=true],button.primary{background:var(--acid);border-color:var(--acid);color:#141b0c}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:2px}.row label{color:var(--dim);font-size:.8rem}.fill{flex:1;min-width:120px}.row input[type=range]{accent-color:var(--acid)}#seed{max-width:11ch;padding:7px;border:1px solid var(--line);border-radius:5px;background:var(--bg)}output{font-size:.78rem}#notice{min-height:1.45em;margin-top:8px;color:var(--ice);font-size:.82rem}.hint{font-size:.77rem}.spacer{justify-content:space-between}footer{margin-top:12px}
-@media(max-width:560px){.deck{gap:6px}.card{padding:6px}.card h2{font-size:.8rem}.chip{font-size:.55rem}.board{gap:1px;margin-top:7px}.metric small{font-size:.61rem}.metric{padding:6px}.cell.diff:after{inset:1px 1px auto auto}}
-@media(max-width:470px){.branch .cell{touch-action:manipulation}.row button{min-height:42px}}
+:root{color-scheme:dark;--ink:#fff4d7;--muted:#d0c8ad;--gold:#ffc773;--leaf:#10241a;--edge:#47503b;background:#111e16;color:var(--ink);font:16px system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 68% -24%,#52503a,transparent 63%),#111e16}button,input{font:inherit}button{touch-action:manipulation}button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #ffe0a3;outline-offset:4px}button{min-height:44px;border-radius:999px;cursor:pointer}
+main{max-width:1050px;margin:auto;padding:clamp(15px,4vw,45px)}.mast{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--edge);padding:0 0 10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;font-size:.62rem;color:var(--muted)}.mast span:last-child{text-align:right}
+h1,h2,p{margin:0}.intro{padding:clamp(17px,3vw,29px) 0 16px}.intro h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.8rem,8vw,6rem);line-height:.91;letter-spacing:-.075em}.intro p{margin-top:12px;color:#e7dfc1;font-size:clamp(1rem,2vw,1.18rem);line-height:1.3}
+.scene{margin:0;border:1px solid #7a8860;border-radius:23px;position:relative;background:#284537;overflow:hidden}.scene canvas{display:block;width:100%;height:clamp(285px,43vw,482px);touch-action:pan-y;cursor:crosshair}.scene canvas:focus-visible{outline-offset:-5px}.tag{position:absolute;top:12px;left:12px;border:1px solid #dbc99566;background:#14281eea;color:#fff0c8;border-radius:99px;padding:6px 11px;font-size:.65rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750;pointer-events:none}.cta-wrap{position:absolute;left:0;right:0;bottom:19px;display:flex;justify-content:center;pointer-events:none}.plant{pointer-events:auto;border:1px solid #ffdfad;background:#f8c677;color:#2e1d0d;font-weight:800;padding:12px 22px;box-shadow:0 6px 23px #0c1b10a0}.plant:hover{background:#ffe0a4}.plant-icon{margin-right:7px}
+.summary{padding:14px 0;display:flex;justify-content:space-between;align-items:start;gap:10px}.summary b{font-family:Georgia,serif;font-size:1.38rem;font-weight:400;color:#ffe6ad}.summary p{margin-top:3px;color:var(--muted);font-size:.85rem;line-height:1.35}.summary button{border:1px solid #647659;background:#253629;color:var(--ink);padding:4px 14px;white-space:nowrap}.after{border-top:1px solid var(--edge);padding:10px 0;color:var(--muted)}.switch{display:flex;gap:7px;flex-wrap:wrap}.switch button,.timeline button,.link-button{background:#253629;border:1px solid #627157;color:var(--ink);padding:7px 13px;font-size:.86rem}.switch button[aria-pressed=true]{background:#f7d599;color:#2b2419;border-color:#f7d599;font-weight:750}.timeline{display:flex;gap:8px;align-items:center;margin-top:8px}.timeline input{flex:1;min-width:50px;accent-color:#f1bf78;height:44px}.timeline output{min-width:5ch;color:var(--ink);white-space:nowrap;font-size:.82rem}.after details{margin-top:9px;font-size:.84rem}.after summary{cursor:pointer;min-height:44px;align-content:center;color:#ffdc9a}.after details p{max-width:70ch;line-height:1.5}.after .link-button{margin-top:9px}.legend{display:inline-block;color:#ffe4a5}.legend:before{content:'✿';margin-right:5px} [hidden]{display:none!important}
+@media(max-width:520px){.intro{padding:16px 0 13px}.intro h1{font-size:clamp(2.62rem,11vw,3.8rem)}.intro p{margin-top:10px}.scene canvas{height:clamp(270px,85vw,370px)}.scene{border-radius:16px}.summary{padding:10px 0}.summary b{font-size:1.2rem}.mast{letter-spacing:.06em}.tag{font-size:.62rem;top:9px;left:9px}.cta-wrap{bottom:13px}}
 </style>
 </head>
-<body>
-<main>
-<header><div class="eyebrow">AXIOM / EXPERIMENTAL INSTRUMENT 01 / OFFLINE</div><h1>Fault Loom</h1><p>Two machines start with the same 100 cells. Cut a fault into the right-hand plate and watch their paths pull apart.</p></header>
-<section class="deck" aria-label="Simulation plates">
-<div class="card"><div class="banner"><h2>Original</h2><span class="chip">FROZEN</span></div><div class="board" id="original" aria-label="Original plate"></div></div>
-<div class="card branch"><div class="banner"><h2>Variant</h2><span class="chip">EDITABLE</span></div><div class="board" id="variant" aria-label="Variant plate"></div></div>
+<body><main>
+<div class="mast"><span>AXIOM · Field Study 002</span><span>A tiny world with two futures</span></div>
+<header class="intro"><h1>The Meadow After</h1><p>Plant one seed. See what grows because you did.</p></header>
+<figure class="scene">
+<canvas id="field" tabindex="0" role="button" aria-label="Plant one seed in the meadow. Press Enter to plant in the clearing.">Use the Plant a seed button.</canvas>
+<div id="tag" class="tag">Day 0 · The clearing</div>
+<div id="prompt" class="cta-wrap"><button id="plant" class="plant"><span class="plant-icon" aria-hidden="true">✿</span>Plant a seed</button></div>
+</figure>
+<div class="summary"><div><b id="headline">A bare patch is waiting.</b><p id="meaning" role="status">Tap anywhere in the meadow, or use the button to plant in the clearing.</p></div><button id="reset" hidden>Start over</button></div>
+<section id="after" class="after" hidden aria-label="Compare and rewind">
+<div class="switch" aria-label="Compare the two meadows"><button id="with" aria-pressed="true">With your seed</button><button id="without" aria-pressed="false">Without it</button></div>
+<div class="timeline"><button id="pause">Pause</button><label for="time">Day</label><input id="time" type="range" value="0" min="0" max="38"><output id="clock" for="time">0 / 38</output></div>
+<details><summary>What changed?</summary><p id="detail"></p><p>Both meadows start on the same soil, with the same wind and daily conditions. Only one gets your seed. Flowers compete for space, spread to nearby patches and die back. This is a toy model, not a forecast about real plants.</p><button class="link-button" id="save">Download this meadow</button><p id="download" role="status"></p></details>
 </section>
-<section class="metrics" aria-label="Comparison">
-<div class="metric"><b id="first">··</b><small>First different step</small></div>
-<div class="metric"><b id="steps">0</b><small>Steps apart</small></div>
-<div class="metric"><b id="ink">0</b><small>Cells with different ink</small></div>
-</section>
-<section class="panel" aria-label="Clock and editing">
-<div class="row"><button id="play" class="primary">Play</button><button id="step">Step</button><button id="rewind">Rewind</button><label for="time">Time</label><input class="fill" type="range" id="time" min="0" max="240" value="0"><output id="clock" for="time"></output></div>
-<div class="row" id="palette" aria-label="Brushes"><span class="mono hint">BRUSH</span></div>
-<div class="row"><button id="fault">Try a first fault</button><label for="seed">Seed</label><input id="seed" type="number" min="0" max="4294967295" step="1" inputmode="numeric" value="517"><button id="reset">New plates</button></div>
-<p class="hint">Choose a brush, then tap the variant. At an earlier time, a new edit cuts away edits made later. Purple dots mark tiles that differ.</p>
-</section>
-<section class="panel" aria-label="Capsule archive">
-<div class="row spacer"><h2>Take the machine with you</h2><output id="stamp"></output></div>
-<div class="row"><button id="seal">Save sealed HTML</button><button id="export">Save capsule JSON</button><button id="import">Open capsule</button><input id="file" type="file" accept=".json,application/json" hidden></div>
-<p id="notice" role="status"></p>
-<p class="hint">Sealed HTML carries this reader, your seed, and the edit journal. Open it in a browser without a server. Unsaved edits stay in this tab only.</p>
-</section>
-<footer><p class="mono hint">01 / Fixed rules · integer ticks · no network · no account</p></footer>
-</main>
-<script id="embedded" type="application/json">null</script>
-<script>
-'use strict';
-const Loom = (() => {
-  const W=10, N=W*W, LIMIT=240, MAX=384, TILES='./\\+o';
-  const west=[0,1,0,-1], south=[-1,0,1,0];
-  const exact=(o,k)=>o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===k.length&&k.every(x=>Object.hasOwn(o,x));
-  function canonical(raw){
-    if(!exact(raw,['format','seed','tick','edits'])|| raw.format!=='fault-loom/1'||
-      !Number.isInteger(raw.seed)||raw.seed<0||raw.seed>0xffffffff||
-      !Number.isInteger(raw.tick)||raw.tick<0||raw.tick>LIMIT||
-      !Array.isArray(raw.edits)||raw.edits.length>MAX) throw Error('Invalid Fault Loom capsule.');
-    let last=-1;
-    const edits=raw.edits.map(e=>{
-      if(!Array.isArray(e)||e.length!==3||!Number.isInteger(e[0])||e[0]<last||e[0]>=LIMIT||e[0]<0||
-          !Number.isInteger(e[1])||e[1]<0||e[1]>=N||typeof e[2]!=='string'||e[2].length!==1||!TILES.includes(e[2]))
-        throw Error('Invalid edit journal.');
-      last=e[0]; return [e[0],e[1],e[2]];
-    });
-    return {format:'fault-loom/1',seed:raw.seed,tick:raw.tick,edits};
-  }
-  function grid(seed){
-    let s=seed>>>0;
-    const rand=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s>>>24};
-    const g=Array.from({length:N},()=>{const v=rand();return v<28?'/':v<54?'\\':v<69?'+':v<86?'o':'.'});
-    for(let x=0;x<5;x++)g[4*W+x]='.';
-    g[4*W+5]='/';g[2*W+5]='o';g[1*W+5]='\\';g[1*W+2]='+';
-    return g;
-  }
-  function replay(raw,branch=true){
-    const c=canonical(raw), g=grid(c.seed), ink=new Int16Array(N);
-    const trail=[]; let p=4*W, dir=1, phase=1, j=0;
-    const events=branch?c.edits:[];
-    for(let tick=0;tick<=c.tick;tick++){
-      while(j<events.length&&events[j][0]===tick){g[events[j][1]]=events[j][2];j++}
-      if(tick===c.tick)break;
-      const tile=g[p];
-      if(tile==='/')dir=[1,0,3,2][dir];
-      if(tile==='\\')dir=[3,2,1,0][dir];
-      if(tile==='+')dir=(dir+1)%4;
-      if(tile==='o')phase=-phase;
-      ink[p]+=phase;trail.push(p);
-      const x=(p%W+west[dir]+W)%W, y=(Math.floor(p/W)+south[dir]+W)%W;
-      p=y*W+x;
-    }
-    return {grid:g,ink:Array.from(ink),trail,p,dir,phase};
-  }
-  function compare(a,b){
-    let changed=0,first=null,ink=0;
-    a.trail.forEach((p,i)=>{if(p!==b.trail[i]){changed++;if(first===null)first=i+1}});
-    a.ink.forEach((n,i)=>{if(n!==b.ink[i])ink++});
-    return {changed,first,ink};
-  }
-  function fingerprint(c){
-    let h=0x811c9dc5; for(const ch of JSON.stringify(canonical(c)))h=Math.imul(h^ch.charCodeAt(0),0x01000193)>>>0;
-    return h.toString(16).padStart(8,'0');
-  }
-  return {W,N,LIMIT,MAX,TILES,canonical,grid,replay,compare,fingerprint};
+<noscript>This meadow needs JavaScript to grow. No network connection is required.</noscript>
+<script id="state" type="application/json">null</script>
+<script>'use strict';
+const Meadow=(()=>{
+ const W=56,H=38,N=W*H,DAYS=38,SEED=31917;
+ function hash(a,b,c){let h=(Math.imul(a^0x9e3779b9,0x85ebca6b)^Math.imul(b+1,0xc2b2ae35)^Math.imul(c+7,0x27d4eb2d))>>>0;h=Math.imul(h^(h>>>15),0x85ebca6b);return (h^(h>>>16))>>>0}
+ const unit=(a,b,c)=>hash(a,b,c)/4294967296;
+ const xy=i=>[i%W,Math.floor(i/W)];
+ function soil(seed,i){const [x,y]=xy(i);return .52+.17*Math.sin(x*.17+y*.11)+.13*Math.cos(y*.31-x*.08)+.15*unit(seed,i,6)}
+ function bed(seed){const a=new Uint8Array(N),age=new Uint8Array(N);for(let i=0;i<N;i++){const [x,y]=xy(i),q=(x-27)**2/296+(y-18)**2/105;if(q>1&&unit(seed,i,1)<.15){a[i]=1+hash(seed,i,4)%3;age[i]=1+hash(seed,i,5)%5}}return {a,age}}
+ function tick(seed,prev,day,wet,neighbors){
+  const a=new Uint8Array(N),age=new Uint8Array(N),score=new Float32Array(N);
+  for(let i=0;i<N;i++)if(prev.a[i]){const k=prev.a[i],g=prev.age[i];if(g<6||g<(k===4?16:14)&&unit(seed,i,day+301)>.12){a[i]=k;age[i]=g+1}}
+  for(let i=0;i<N;i++)if(prev.a[i]&&prev.age[i]>=2){const k=prev.a[i];for(let d=0;d<6;d++){
+   const j=neighbors[i][d];if(j<0||a[j]&&age[j]>0)continue;
+   const chance=(d<2?.78:d<4?.59:.43)*wet[j]*(k===4?1.19:1);
+   const draw=unit(seed,i*7+d,day+2201);
+   if(draw<chance&&chance-draw>score[j]){score[j]=chance-draw;a[j]=k;age[j]=0}
+  }}
+  for(let i=0;i<N;i++)if(a[i]&&age[i]===0)age[i]=1;
+  return {a,age};
+ }
+ function run(seed,plant=null){
+  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||plant!==null&&(!Number.isInteger(plant)||plant<0||plant>=N))throw Error('Invalid meadow.');
+  const offsets=[[1,0],[1,1],[0,1],[0,-1],[-1,0],[-1,-1]];
+  const wet=Array.from({length:N},(_,i)=>soil(seed,i));
+  const neighbors=Array.from({length:N},(_,i)=>{let[x,y]=xy(i);return offsets.map(([dx,dy])=>x+dx<0||x+dx>=W||y+dy<0||y+dy>=H?-1:(y+dy)*W+x+dx)});
+  const base=bed(seed);if(plant!==null){base.a[plant]=4;base.age[plant]=1}
+  const frames=[base];for(let d=1;d<=DAYS;d++)frames.push(tick(seed,frames[d-1],d,wet,neighbors));return frames;
+ }
+ function compare(a,b){let gold=0,changed=0;for(let i=0;i<N;i++){if(a.a[i]===4)gold++;if(a.a[i]!==b.a[i])changed++}return{gold,changed}}
+ return {W,H,N,DAYS,SEED,hash,unit,soil,run,compare};
 })();
-if(typeof module==='object')module.exports=Loom;
-
+if(typeof module==='object')module.exports=Meadow;
 </script>
-<script>
-'use strict';
-(() => {
-  const shell='<!doctype html>\n'+document.documentElement.outerHTML;
-  const $=id=>document.getElementById(id);
-  const fresh=seed=>({format:'fault-loom/1',seed,tick:0,edits:[]});
-  let c=fresh(517), brush='+', timer=null;
-  const labels={'.':'Clear','/':'Slash mirror','\\':'Back mirror','+':'Rotate','o':'Flip ink'};
-  const arrows=['↑','→','↓','←'];
-  function say(s){$('notice').textContent=s}
-  try {const v=JSON.parse($('embedded').textContent);if(v!==null){c=Loom.canonical(v);say('Opened a sealed capsule.')}}catch{say('Embedded capsule rejected; opened a fresh plate.')}
-  const boards=['original','variant'].map((id,side)=>Array.from({length:Loom.N},(_,i)=>{
-    const el=document.createElement(side?'button':'span');
-    el.className='cell';
-    if(side){
-      el.type='button';el.tabIndex=i===40?0:-1;
-      el.addEventListener('click',()=>edit(i,brush));
-      el.addEventListener('focus',()=>{boards[1].forEach((b,n)=>b.tabIndex=n===i?0:-1)});
-      el.addEventListener('keydown',e=>{
-        const delta={ArrowUp:-10,ArrowDown:10,ArrowLeft:-1,ArrowRight:1}[e.key];
-        if(delta===undefined)return;
-        e.preventDefault(); const next=i+delta;
-        if(next>=0&&next<100&&!(delta===-1&&i%10===0)&&!(delta===1&&i%10===9))boards[1][next].focus();
-      });
-    }else el.setAttribute('aria-hidden','true');
-    $(id).append(el);return el;
-  }));
-  const buttons=[...Loom.TILES].map(t=>{
-    const b=document.createElement('button');b.textContent=(t==='.'?'·':t)+' '+labels[t];b.type='button';
-    b.addEventListener('click',()=>{brush=t;paintBrush()});$('palette').append(b);return [t,b];
-  });
-  function paintBrush(){buttons.forEach(([t,b])=>b.setAttribute('aria-pressed',String(brush===t)))}
-  function paintBoard(side,state,orig){
-    boards[side].forEach((el,i)=>{
-      const n=state.ink[i], head=state.p===i, t=state.grid[i];
-      el.textContent=head?arrows[state.dir]:(t==='.'?'·':t);
-      el.classList.toggle('head',head);el.classList.toggle('diff',side===1&&t!==orig.grid[i]);
-      const level=Math.min(Math.abs(n),6);
-      el.style.setProperty('--cell',!n?'#101318':n<0?'rgb('+(40+level*13)+', '+(24+level*3)+', '+(53+level*12)+')':'rgb('+(24+level*9)+', '+(45+level*13)+', '+(40+level*4)+')');
-      if(side===1)el.setAttribute('aria-label','Row '+(Math.floor(i/10)+1)+', column '+(i%10+1)+': '+labels[t]+(head?', cursor':''));
-    });
+<script>'use strict';
+(()=>{
+ const M=Meadow,$=id=>document.getElementById(id), canvas=$('field'),ctx=canvas.getContext('2d',{alpha:false});
+ const shell='<!doctype html>\n'+document.documentElement.outerHTML;
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ const terrain=document.createElement('canvas'),tctx=terrain.getContext('2d');
+ const native=[null,['#b3a2cc','#e9d5ee'],['#e8a6a4','#ffcead'],['#b0ccb2','#e1ecc6'],['#ffc16b','#fff1ac']];
+ let seed=M.SEED,base=M.run(seed),branch=null,plant=null,day=0,view=true,timer=0,pulse=0,raf=0,w=1,h=1;
+ const center=18*M.W+27;
+ function rand(i,j){return M.unit(seed,i,j)}
+ function resize(){
+  const bounds=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+  w=bounds.width;h=bounds.height;if(w<1||h<1)return;
+  canvas.width=terrain.width=Math.round(w*dpr);canvas.height=terrain.height=Math.round(h*dpr);
+  ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);tctx.setTransform(terrain.width/w,0,0,terrain.height/h,0,0);
+  paintTerrain();render();
+ }
+ function pos(i){const cx=i%M.W,cy=Math.floor(i/M.W);return [(cx+.48+(rand(i,9)-.5)*.56)*w/M.W,(cy+.56+(rand(i,10)-.5)*.55)*h/M.H]}
+ function paintTerrain(){
+  const bg=tctx.createLinearGradient(0,0,w*.75,h);
+  bg.addColorStop(0,'#4b6045');bg.addColorStop(.47,'#34503d');bg.addColorStop(1,'#233b30');
+  tctx.fillStyle=bg;tctx.fillRect(0,0,w,h);
+  const sun=tctx.createRadialGradient(w*.2,h*.06,0,w*.2,h*.06,h*.95);sun.addColorStop(0,'#c9b96b7c');sun.addColorStop(1,'#c9b96b00');tctx.fillStyle=sun;tctx.fillRect(0,0,w,h);
+  tctx.strokeStyle='#d1d9a427';tctx.lineWidth=.7;
+  for(let i=0;i<25;i++){const y=i/24*h*1.38-h*.25;tctx.beginPath();tctx.moveTo(-6,y);
+    tctx.bezierCurveTo(w*.26,y+h*.18,w*.68,y-h*.36,w+12,y+h*.06+Math.sin(i*.32)*h*.06);tctx.stroke()}
+  for(let i=0;i<4700;i++){
+    const x=rand(i,51)*w,y=rand(i,52)*h,r=rand(i,54);
+    tctx.fillStyle=r<.3?'#d5e3a64b':r<.63?'#101e1666':'#8caa685b';
+    if(i%3===0){tctx.fillRect(x,y,1+rand(i,53)*2,1+rand(i,55)*3)}else{tctx.fillRect(x,y,1,1)}
   }
-  function paint(){
-    const a=Loom.replay(c,false),b=Loom.replay(c),m=Loom.compare(a,b);
-    paintBoard(0,a,a);paintBoard(1,b,a);
-    $('first').textContent=m.first??'··';$('steps').textContent=m.changed;$('ink').textContent=m.ink;
-    $('time').value=c.tick;$('clock').textContent=String(c.tick).padStart(3,'0')+' / '+Loom.LIMIT;
-    $('stamp').textContent='CHECK '+Loom.fingerprint(c);
-    $('step').disabled=c.tick===Loom.LIMIT;$('play').disabled=timer===null&&c.tick===Loom.LIMIT;
-    $('variant').classList.toggle('at-end',c.tick===Loom.LIMIT);
+  for(let i=0;i<460;i++){
+    const x=rand(i,61)*w,y=rand(i,62)*h,stem=3+rand(i,63)*9;
+    tctx.strokeStyle=i%3===0?'#c0c9845b':'#142d2268';tctx.beginPath();
+    tctx.moveTo(x,y);tctx.quadraticCurveTo(x-3,y-stem*.72,x-1,y-stem);
+    tctx.moveTo(x,y);tctx.quadraticCurveTo(x+4,y-stem*.7,x+3,y-stem*1.3);tctx.stroke();
   }
-  function stop(){if(timer!==null){clearInterval(timer);timer=null}$('play').textContent='Play'}
-  function step(){if(c.tick<Loom.LIMIT)c.tick++;if(c.tick===Loom.LIMIT)stop();paint()}
-  function setTick(t){stop();c.tick=t;paint()}
-  function edit(i,t){
-    stop(); if(c.tick>=Loom.LIMIT){say('Rewind before making a new edit.');return}
-    const old=c.edits.filter(e=>e[0]<=c.tick);if(old.length>=Loom.MAX){say('Journal full. Save the capsule and start new plates.');return}
-    if(Loom.replay(c).grid[i]===t){paint();return}
-    const dropped=c.edits.length-old.length;
-    c.edits=[...old,[c.tick,i,t]];
-    say(dropped?'Cut '+dropped+' later edit(s).':'Fault recorded at tick '+c.tick+'.');paint();
+  tctx.strokeStyle='#f3e9ba50';tctx.strokeRect(7,7,w-14,h-14);
+ }
+ function petal(x,y,r,k,age,i){
+  const pal=native[k],phase=rand(i,15)*6.283,large=k===4, n=k===3?3:k===2?4:5;
+  ctx.strokeStyle=large?'#ecd18379':'#152b24a3';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(x-1,y+r*2.1);ctx.lineTo(x,y);ctx.stroke();
+  ctx.fillStyle=pal[0];
+  for(let j=0;j<n;j++){const a=phase+j*6.283/n;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*r*.77,y+Math.sin(a)*r*.77,r*.76,r*.44,a,0,6.283);ctx.fill()}
+  ctx.fillStyle=pal[1];ctx.beginPath();ctx.arc(x,y,large?r*.44:r*.31,0,6.283);ctx.fill();
+  if(large&&i===plant){ctx.strokeStyle='#ffe0a4d0';ctx.beginPath();ctx.arc(x,y,r*2.6,0,6.283);ctx.stroke()}
+ }
+ function render(){
+  if(!terrain.width||w<=1||h<=1)return;
+  ctx.drawImage(terrain,0,0,w,h);
+  const a=branch&&view?branch[day]:base[day], scale=Math.min(w/M.W,h/M.H);
+  for(let i=0;i<M.N;i++)if(a.a[i]){
+    const [x,y]=pos(i),k=a.a[i],g=a.age[i],r=Math.max(.9,scale*(k===4?.40:.29)*(.65+rand(i,11)*.51)*(.68+Math.min(g,4)*.08));
+    ctx.globalAlpha=k===4?1:g>9?.55:.82;petal(x,y,r,k,g,i);
   }
-  $('play').onclick=()=>{if(timer!==null){stop();paint();return}if(c.tick<Loom.LIMIT){timer=setInterval(step,95);$('play').textContent='Pause';paint()}};
-  $('step').onclick=()=>{stop();step()};$('rewind').onclick=()=>setTick(0);
-  $('time').oninput=e=>setTick(Number(e.target.value));
-  $('reset').onclick=()=>{
-    const seed=$('seed').valueAsNumber;if(!Number.isInteger(seed)||seed<0||seed>0xffffffff){say('Enter an integer seed from 0 to 4294967295.');return}
-    stop();paint();if(c.edits.length&&!window.confirm('Replace this edit journal? Save a capsule first to keep it.'))return;
-    stop();c=fresh(seed);say('New plates laid.');paint();
-  };
-  $('fault').onclick=()=>{stop();paint();if(c.edits.length&&!window.confirm('Replace this edit journal with the sample?'))return;c=fresh(c.seed);brush='+';edit(2+4*10,brush);paintBrush();setTick(24);say('Sample: a rotator at row 5, column 3. Rewind to see where the paths part.');};
-  function download(name,body,type){
-    const u=URL.createObjectURL(new Blob([body],{type}));
-    const link=document.createElement('a');link.href=u;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+  ctx.globalAlpha=1;
+  if(branch&&view){
+   const[x,y]=pos(plant),age=Math.max(0,performance.now()-pulse),center=Math.min(w,h);
+   ctx.strokeStyle='#ffcf818e';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,Math.max(6,scale*.92),0,6.283);ctx.stroke();
+   if(!media.matches&&age<1050){
+    ctx.strokeStyle='rgba(255,211,133,'+(1-age/1050)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,7+age/1050*Math.min(60,center/5),0,6.283);ctx.stroke();
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()});
+   }
   }
-  $('export').onclick=()=>{download('fault-loom-'+Loom.fingerprint(c)+'.json',JSON.stringify(Loom.canonical(c),null,2)+'\n','application/json');say('Capsule export requested.')};
-  $('seal').onclick=()=>{
-    const escaped=JSON.stringify(Loom.canonical(c)).replace(/</g,'\\u003c');
-    const html=shell.replace(/(<script id="embedded" type="application\/json">)[^<]*(<\/script>)/,(_,start,end)=>start+escaped+end);
-    if(!html.includes('>'+escaped+'<')){say('Could not seal this capsule. Save the JSON instead.');return}
-    download('fault-loom-sealed-'+Loom.fingerprint(c)+'.html',html,'text/html;charset=utf-8');say('Sealed HTML export requested.');
-  };
-  $('import').onclick=()=>{$('file').click()};
-  $('file').onchange=async e=>{
-    const f=e.target.files[0];e.target.value='';if(!f)return;stop();paint();
-    try{
-      if(f.size>24576)throw Error('Capsule exceeds 24 KiB.');
-      const verified=Loom.canonical(JSON.parse(await f.text()));c=verified;$('seed').value=c.seed;paint();say('Capsule loaded.');
-    }catch(err){say('Import rejected: '+(err instanceof SyntaxError?'not valid JSON.':err.message))}
-  };
-  $('seed').value=c.seed;paintBrush();paint();
+ }
+ let headlineText='',meaningText='';
+ function copy(rewrite=true){ 
+  $('clock').textContent=day+' / '+M.DAYS;
+  $('time').value=day;$('tag').textContent='Day '+day+' · '+(!branch?'The clearing':view?'With your seed':'Without your seed');
+  if(!branch){headlineText='A bare patch is waiting.';meaningText='Tap anywhere in the meadow, or use the button to plant in the clearing.';}
+  else {const {gold,changed}=M.compare(branch[day],base[day]);
+    if(!view){headlineText='Here’s the meadow without you.';meaningText='Same day, same weather. Your seed was never planted here.';}
+    else if(day===0){headlineText='You planted it.';meaningText='That first gold flower is yours. Follow what grows around it.';}
+    else if(gold===0){headlineText='Your flowers have faded.';meaningText=changed?'The meadow is still different. Compare it with the other future.':'By this day, the two meadows match again.';}
+    else {headlineText=gold+' gold '+(gold===1?'flower':'flowers')+' from your seed.';meaningText='Switch to “Without it” to see the same day in the other meadow.';}
+    $('detail').textContent=changed+' of '+M.N+' patches hold a different kind of flower, or are empty in only one future. Gold flowers descend from your seed.';
+  }
+  $('headline').textContent=headlineText;
+  if(rewrite&&$('meaning').textContent!==meaningText)$('meaning').textContent=meaningText;
+  $('with').setAttribute('aria-pressed',String(view));$('without').setAttribute('aria-pressed',String(!view));
+  $('pause').textContent=timer?'Pause':day>=M.DAYS?'Replay':'Play';
+ }
+ function stop(){if(timer){clearInterval(timer);timer=0}}
+ function display(announce=true){copy(announce);render()}
+ function play(){
+  if(day>=M.DAYS)day=0;
+  if(media.matches){day=M.DAYS;display();return}
+  timer=setInterval(()=>{day++;if(day>=M.DAYS)stop();display(day===M.DAYS||day===1)},135);copy(false);
+ }
+ function begin(i,animate=true){
+  if(branch)return;plant=i;branch=M.run(seed,i);day=0;view=true;pulse=performance.now();
+  $('prompt').hidden=true;$('after').hidden=false;$('reset').hidden=false;
+  canvas.removeAttribute('role');canvas.removeAttribute('tabindex');canvas.setAttribute('aria-label','Illustrated meadow. Compare the two futures below.');canvas.style.cursor='default';
+  display();if(animate&&!media.matches)play();
+ }
+ $('plant').onclick=()=>{begin(center);$('with').focus({preventScroll:true})};
+ canvas.addEventListener('click', e=>{if(branch)return;const r=canvas.getBoundingClientRect(),x=Math.max(0,Math.min(M.W-1,Math.floor((e.clientX-r.left)*M.W/r.width))),y=Math.max(0,Math.min(M.H-1,Math.floor((e.clientY-r.top)*M.H/r.height)));begin(y*M.W+x)});
+ canvas.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!branch){e.preventDefault();begin(center);$('with').focus({preventScroll:true})}});
+ $('reset').onclick=()=>{stop();branch=null;plant=null;day=0;view=true;$('prompt').hidden=false;$('after').hidden=true;$('reset').hidden=true;canvas.setAttribute('role','button');canvas.tabIndex=0;canvas.setAttribute('aria-label','Plant one seed in the meadow. Press Enter to plant in the clearing.');canvas.style.cursor='crosshair';display();$('plant').focus({preventScroll:true})};
+ $('with').onclick=()=>{view=true;display()};$('without').onclick=()=>{view=false;display()};
+ $('pause').onclick=()=>{if(timer){stop();display()}else play()};
+ $('time').oninput=e=>{stop();day=Number(e.target.value);display()};
+ $('save').onclick=()=>{
+  const payload=JSON.stringify({version:1,seed,plant,day,view});
+  const html=shell.replace(/(<script id="state" type="application\/json">)[^<]*(<\/script>)/,(_,a,b)=>a+payload+b);
+  if(!html.includes('>'+payload+'<')){$('download').textContent='Download unavailable.';return}
+  const u=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='the-meadow-after.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);$('download').textContent='Download requested.';
+ };
+ try{const s=JSON.parse($('state').textContent);if(s&&s.version===1&&Number.isInteger(s.seed)&&s.seed>=0&&s.seed<=0xffffffff&&Number.isInteger(s.plant)&&s.plant>=0&&s.plant<M.N&&Number.isInteger(s.day)&&s.day>=0&&s.day<=M.DAYS&&typeof s.view==='boolean'){seed=s.seed;base=M.run(seed);begin(s.plant,false);day=s.day;view=s.view}}catch{}
+ copy();resize();new ResizeObserver(resize).observe(canvas);
 })();
-
 </script>
-</body>
-</html>
+</main></body></html>
