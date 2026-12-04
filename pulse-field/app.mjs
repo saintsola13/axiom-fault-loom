@@ -4,6 +4,7 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let manuallyReduced=false;
 const reduce=()=>motion.matches||manuallyReduced;
 const snapshot=JSON.parse($('snapshot').textContent);
+const bundledScript=document.currentScript.textContent;
 let run=snapshot?Experiment.replay(snapshot):new Experiment();
 let running=false, view='field', focus=SIZE*12+12, keyboard=false;
 let ever=run.events.length>0, frontier=Math.max(run.tick,run.events.at(-1)?.tick||0);
@@ -113,7 +114,7 @@ function render(){
   $('stat-base').textContent=counts.base;$('stat-delta').textContent=counts.delta;$('stat-events').textContent=run.events.length;
   $('time').max=frontier;$('time').value=tick;$('time').disabled=!frontier;
   $('back').disabled=tick===0;$('play').disabled=tick===CAP;
-  $('play').firstChild.nodeValue=running?'Ⅱ ':'▶ ';$('play').querySelector('span').textContent=running?'Pause':'Play';
+  $('play').firstChild.nodeValue=running?'Ⅱ ':'▷ ';$('play').querySelector('span').textContent=running?'Pause':'Play';
   $('mode').textContent={field:'YOUR TIMELINE',base:'UNTOUCHED REFERENCE',diff:'DIFFERENCE MAP'}[view];
   $('legend').hidden=view!=='diff';
   for(const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed',String(b.dataset.mode===view));
@@ -184,13 +185,13 @@ function navigate(e,target,id){
 for(const a of document.querySelectorAll('a[href="#experiment"]'))a.addEventListener('click',e=>navigate(e,'#experiment','experiment'));
 $('replay').onclick=e=>{setPlaying(false);navigate(e,'#top','top');};
 $('save').onclick=()=>{
-  const doc=pristine.cloneNode(true);
-  doc.querySelector('#snapshot').textContent=JSON.stringify(run.trace()).replaceAll('<','\\u003c');
-  const url=URL.createObjectURL(new Blob(['<!doctype html>\n'+doc.outerHTML],{type:'text/html'}));
+  const trace=JSON.stringify(run.trace()).replaceAll('<','\\u003c');
+  const offline=packagedMarkup.replace('id="snapshot">null','id="snapshot">'+trace)
+    .replace('/*APP*/',()=>bundledScript);
+  const url=URL.createObjectURL(new Blob([offline],{type:'text/html'}));
   const a=document.createElement('a');a.href=url;a.download='pulse-field-g'+pad(run.tick)+'.html';a.click();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
-const pristine=document.documentElement.cloneNode(true);
 addEventListener('scroll',scheduleIntro,{passive:true});
 new ResizeObserver(()=>{drawField();scheduleIntro();}).observe(field);
 function syncMotion(){
