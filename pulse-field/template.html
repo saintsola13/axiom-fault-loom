@@ -35,6 +35,7 @@
     <div class="field-top"><span id="mode">YOUR TIMELINE</span><span>24 × 24</span></div>
     <div class="surface" id="surface">
       <canvas id="field" tabindex="0" aria-label="Interactive 24 by 24 field" aria-describedby="hint keyboard"></canvas>
+      <canvas id="signals" aria-hidden="true"></canvas>
     </div>
     <div class="telemetry"><span>GENERATION <output id="gen">000</output></span><span id="count-label">LIT CELLS <output id="lit">006</output></span></div>
   </div>
@@ -55,6 +56,7 @@
     </details>
     <details><summary>How the field works</summary>
       <p>Each square has a glow phase and a supply of fuel. Bright neighbors can ignite a dark square, but crowds get in each other’s way. Every spark cools down before it can light again. The rules are the same in both fields; only your pulses differ.</p>
+      <p id="signal-key">Signal marks: center square = newest pulse; corner ticks = spark brighter here than in the reference; center dash = a spark with high fuel. Only selected cells get a mark.</p>
       <details class="nested"><summary>Exact rules and limits</summary>
         <p>The 24 × 24 lattice has closed edges and up to eight neighbors. Orthogonal connections count twice as much as diagonal ones. Each tick reads the previous grid. A spark contributes twice the pressure of a flare. A resting cell ignites if it has at least four fuel and the pressure reaches its fixed threshold plus two for each bright neighbor beyond three.</p>
         <p>Ignition costs two fuel. Spark, flare and ember cost three, two and one; a spark skips flare below three fuel. An ember becomes refractory for one tick. Resting or returning cells recover one fuel per tick to their local capacity. A tap sets the cell to spark and raises its fuel to at least nine.</p>

@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--bg:#080809;--panel:#0e0e10;--text:#f7f7f4;--muted:#adadaf;--hair:#2c2c30;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--pad:clamp(19px,5vw,80px)}
+:root{color-scheme:dark;--bg:#000;--panel:#0e0e10;--text:#f7f7f4;--muted:#adadaf;--hair:#2c2c30;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--pad:clamp(19px,5vw,80px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -42,7 +42,7 @@ h1,h2,p{margin:0}
 .specimen{position:relative;border:1px solid var(--hair);padding:clamp(9px,2vw,19px);background:var(--panel)}
 .field-top,.telemetry{display:flex;justify-content:space-between;gap:8px;color:#bcbcc0;font:10px/1.2 var(--mono);letter-spacing:.12em}
 .field-top{padding:2px 1px 12px}.telemetry{padding:13px 1px 2px}.telemetry output{font-size:13px;color:#fff;margin-left:5px}
-.surface{width:100%;aspect-ratio:1;background:#0a0a0b}
+.surface{position:relative;width:100%;aspect-ratio:1;background:#000}
 #field{width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y pinch-zoom}
 .hint{font-size:14px;color:#dedee0;padding:14px 0;min-height:50px}
 .controls,.views{display:flex;flex-wrap:wrap;gap:8px}
@@ -70,3 +70,5 @@ footer i{margin-right:5px;width:5px;height:5px}
 @media(min-width:641px){.specimen{max-width:min(100%,calc(61vh + 35px));margin-inline:auto}.experiment{max-width:800px}.experiment .hint,.experiment .controls,.experiment .drawers,.exp-header{max-width:min(100%,calc(61vh + 35px));margin-inline:auto}}
 
 html[data-reduce]{scroll-behavior:auto}html[data-reduce] .chapter{opacity:1!important}
+
+#signals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

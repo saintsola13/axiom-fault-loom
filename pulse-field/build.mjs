@@ -1,9 +1,9 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 const read=name=>readFile(new URL(name,import.meta.url),'utf8');
-const [template,style,engine,app]=await Promise.all(['template.html','style.css','engine.mjs','app.mjs'].map(read));
+const [template,style,engine,signals,app]=await Promise.all(['template.html','style.css','engine.mjs','signals.mjs','app.mjs'].map(read));
 const packagedMarkup=template.replace('/*STYLE*/',()=>style);
 const safeShell=JSON.stringify(packagedMarkup).replaceAll('<','\\u003c');
-const js='const packagedMarkup='+safeShell+';\n'+engine.replace(/^export /gm,'')+'\n'+app.replace(/^import .*;\n/,'');
+const js='const packagedMarkup='+safeShell+';\n'+[engine,signals,app].map(source=>source.replace(/^import .*;\n/gm,'').replace(/^export /gm,'')).join('\n');
 if(/<\/script/i.test(js)||/<\/style/i.test(style))throw Error('Unsafe bundle delimiters');
 const html=packagedMarkup.replace('/*APP*/',()=>js);
 await mkdir(new URL('dist/',import.meta.url),{recursive:true});

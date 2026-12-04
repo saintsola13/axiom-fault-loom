@@ -27,3 +27,7 @@ Skip to the field. Tap a square near the lower right corner, then reset and try 
 - From Fault Loom: rewindable, paired counterfactuals. From The Meadow After: same conditions, one visible action, and deeper controls behind disclosure. The redesign keeps the cell as the focal point and moves the primary explanation before the instruments without blocking the skip path.
 - A 24 × 24 grid gives propagating fronts room to collide compared with 8 × 8. On small screens individual positions are dense; precise positioning is available with keyboard arrows. Glow and geometry are display encodings, not extra state. Screen reader support includes keyboard location and pulse announcements, not a complete spoken map of each generation.
 - No human engagement tests or physical iPhone claim. No independent accessibility or security certification.
+
+## Visual refinement
+
+See [the reusable scroll method and signal palette](SCROLL-METHOD.md). The optional accent layer is presentation only; `node --test engine.test.mjs signals.test.mjs` verifies the original rules and the signal conditions.

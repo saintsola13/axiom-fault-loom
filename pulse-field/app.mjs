@@ -1,4 +1,5 @@
 import {Experiment,SIZE,CAP,MAX_EVENTS,measure,sample} from './engine.mjs';
+import {SIGNAL_RGB,planSignals} from './signals.mjs';
 const $=id=>document.getElementById(id), field=$('field'), cinema=$('cinema');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let manuallyReduced=false;
@@ -9,6 +10,7 @@ let run=snapshot?Experiment.replay(snapshot):new Experiment();
 let running=false, view='field', focus=SIZE*12+12, keyboard=false;
 let ever=run.events.length>0, frontier=Math.max(run.tick,run.events.at(-1)?.tick||0);
 let last=0, frame=0, introQueued=false, arrive=1, skipped=false;
+let signalFrame=0, shownSignals=[], signalKey='', signalSince=0;
 const chapters=[...document.querySelectorAll('.chapter')];
 const shots=(()=>{
   const demo=new Experiment(), result=[];
@@ -31,7 +33,7 @@ function block(ctx,x,y,s,ink,glow=0){
 }
 function drawField(){
   const [ctx,w,h]=surface(field), cell=w/SIZE;
-  ctx.fillStyle='#09090a';ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
   const {current:a,reference:b}=run.state(), s=view==='base'?b:a;
   const colors=['#171719','#fafaf5','#bdbdbd','#626266','#262629'];
   const gap=Math.max(1.5,cell*.16), side=cell-gap;
@@ -58,6 +60,40 @@ function drawField(){
     }
     if(keyboard&&focus===i){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(x-1,y-1,side+2,side+2);ctx.lineWidth=1;}
   }
+  updateSignals();
+}
+function updateSignals(){
+  const next=arrive===1?planSignals(run.state(),run.events,view):[];
+  const key=JSON.stringify(next);
+  if(key!==signalKey){signalKey=key;shownSignals=next;signalSince=performance.now();}
+  cancelAnimationFrame(signalFrame);
+  paintSignals(performance.now());
+}
+function paintSignals(now){
+  const [ctx,w,h]=surface($('signals')), cell=w/SIZE;
+  ctx.clearRect(0,0,w,h);
+  const age=Math.max(0,now-signalSince), still=reduce(), fade=still?1:clamp(age/130);
+  const gap=Math.max(1.5,cell*.16), side=cell-gap;
+  for(const {i,kind,strength} of shownSignals){
+    const x=i%SIZE*cell+gap/2,y=(i/SIZE|0)*cell+gap/2;
+    const opacity=(.57+.43*fade)*(.54+.39*strength);
+    const rgb=SIGNAL_RGB[kind];
+    ctx.shadowColor='rgba('+rgb+',.40)';
+    ctx.shadowBlur=still?0:Math.min(6,side*.34)*fade;
+    ctx.fillStyle='rgba('+rgb+','+opacity+')';ctx.fillRect(x,y,side,side);
+    ctx.shadowBlur=0;
+    ctx.fillStyle='#fff';
+    ctx.globalAlpha=.86;
+    const q=Math.max(1,Math.round(side*.12)), mid=side*.5;
+    if(kind==='pulse')ctx.fillRect(x+mid-q/2,y+mid-q/2,q,q);
+    else if(kind==='charge')ctx.fillRect(x+mid-q,y+mid-q/2,2*q,q);
+    else{
+      ctx.fillRect(x+q,y+q,2*q,q);
+      ctx.fillRect(x+side-3*q,y+side-2*q,2*q,q);
+    }
+    ctx.globalAlpha=1;
+  }
+  if(shownSignals.length&&!still&&fade<1)signalFrame=requestAnimationFrame(paintSignals);
 }
 function drawCinema(){
   const [ctx,w,h]=surface(cinema);
@@ -81,9 +117,14 @@ function drawCinema(){
   const shot=shots[n], different=n===2, second=n===4;
   const t=reduce()?0:offsets[n];
   const grid=ctx.createRadialGradient(midX,midY,0,midX,midY,side*.66);
-  grid.addColorStop(0,'#202022');grid.addColorStop(1,'#08080900');
+  grid.addColorStop(0,'#202022');grid.addColorStop(1,'#00000000');
   ctx.fillStyle=grid;ctx.fillRect(0,0,w,h);
   const s=second?shots[0].current:shot.current;
+  // Editorial accent cues (not live), fixed to existing montage markers/sparks.
+  const introAccents=n===0?new Map([[173,'pulse']]):n===2?
+    new Map(planSignals(shot,[],'field').map(({i,kind})=>[i,kind])):
+    n===3?new Map(planSignals(shot,[],'field').filter(s=>s.kind==='charge').map(({i,kind})=>[i,kind])):new Map();
+  const accentFade=reduce()?1:clamp(1-Math.abs(t)*1.8);
   for(let i=0;i<SIZE*SIZE;i++){
     const p=s.phase[i], fuel=sample(919,i);
     if(!p&&fuel%19>2&&!second)continue;
@@ -96,10 +137,12 @@ function drawCinema(){
     const alpha=(marker?.94:p===1?.92:p===2?.68:p===3?.32:contrast?.32:second?.11:.13)*(n===4?1-spread*.1:1);
     const size=c*(marker?.88:p?(.55+(fuel%9)/30):second?.64:.22)*Math.max(.53,scale+.24);
     block(ctx,x-size/2,y-size/2,size,'rgba(255,255,251,'+alpha+')',(p===1||marker)&&!reduce()?13:0);
+    const tone=introAccents.get(i);
+    if(tone)block(ctx,x-size/2,y-size/2,size,'rgba('+SIGNAL_RGB[tone]+','+(accentFade*.88)+')');
   }
   const mask=ctx.createLinearGradient(0,0,w,0);
-  if(!mobile&&n<4){mask.addColorStop(0,'#080809');mask.addColorStop(.4,'#080809eb');mask.addColorStop(.64,'#08080900');}
-  else{const m=ctx.createLinearGradient(0,h*.36,0,h*.83);m.addColorStop(0,'#08080900');m.addColorStop(1,'#080809f2');ctx.fillStyle=m;ctx.fillRect(0,0,w,h);return;}
+  if(!mobile&&n<4){mask.addColorStop(0,'#000');mask.addColorStop(.4,'#000000eb');mask.addColorStop(.64,'#00000000');}
+  else{const m=ctx.createLinearGradient(0,h*.36,0,h*.83);m.addColorStop(0,'#00000000');m.addColorStop(1,'#000000f2');ctx.fillStyle=m;ctx.fillRect(0,0,w,h);return;}
   ctx.fillStyle=mask;ctx.fillRect(0,0,w,h);
 }
 function scheduleIntro(){
